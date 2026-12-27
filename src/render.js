@@ -17,8 +17,9 @@ export function colorFor(name, roster = []) {
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export function render(text, roster) {
+    const list = Array.isArray(roster) ? roster : [];
     return String(text ?? '').replace(/\[\[is:([^|\]]+)\|([^|\]]*)\|([^\]]*)\]\]/g, (_, name, action, line) => {
-        const color = roster.find(r => r.name === name)?.color;
+        const color = list.find(r => r && r.name === name)?.color;
         const safe = /^#[0-9a-f]{6}$/i.test(color) ? color : DEFAULT_COLOR;
         return `<span class="is-beat" style="color:${safe}">`
             + (action ? `<span class="is-action">Inner ${esc(name)} ${esc(action)}</span>` : '')

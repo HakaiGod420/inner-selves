@@ -6,7 +6,14 @@ import { runDirector, speakerNames, MAX_INSERTS, SPEAK_THRESHOLD } from './src/d
 import { snapshotBefore, buildSnapshot, normalizeSnapshot, stateSummary, SNAPSHOT_VERSION } from './src/state.js';
 import { buildInnerRequest, buildScanPrompt, INNER_PASS_SCHEMA, recentMessages } from './src/prompt.js';
 
-const EXTENSION = 'third-party/Inner-Selves';
+const EXTENSION = (() => {
+    try {
+        const match = /\/scripts\/extensions\/(.+?)\/?$/.exec(new URL('.', import.meta.url).pathname);
+        return match ? decodeURIComponent(match[1]) : 'third-party/Inner-Selves';
+    } catch (error) {
+        return 'third-party/Inner-Selves';
+    }
+})();
 const MODULE = 'inner_selves';
 const TAG_RE = /\[\[is:[^\]]*\]\]/;
 
@@ -230,7 +237,14 @@ function installRenderer() {
         console.warn('[Inner Selves] messageFormatter.addHook is missing in this SillyTavern build.');
         return;
     }
-    ctx().messageFormatter.addHook(mes => render(mes, getRoster()), { stage: 'afterRegex', order: 60 });
+    ctx().messageFormatter.addHook((mes, ...rest) => {
+        try {
+            return render(mes, getRoster());
+        } catch (error) {
+            console.error('[Inner Selves] inner-beat render failed; showing plain text', error);
+            return Array.isArray(mes) ? mes : String(mes ?? '');
+        }
+    }, { stage: 'afterRegex', order: 60 });
     hooked = true;
 }
 
@@ -667,14 +681,19 @@ jQuery(async () => {
     try {
         loadSettings();
         await loadDefaultRules();
-        const html = await renderExtensionTemplateAsync(EXTENSION, 'settings');
-        const wrapper = document.createElement('div');
-        wrapper.innerHTML = html.trim();
-        const drawer = wrapper.firstElementChild;
-        if (drawer) {
-            document.getElementById('extensions_settings')?.append(drawer);
+        try {
+            const html = await renderExtensionTemplateAsync(EXTENSION, 'settings');
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = html.trim();
+            const drawer = wrapper.firstElementChild;
+            if (drawer) {
+                document.getElementById('extensions_settings')?.append(drawer);
+            }
+            bindSettingsUi();
+        } catch (error) {
+            console.error('[Inner Selves] settings drawer failed to render', error);
+            toastr?.error?.('Inner Selves: settings drawer failed to render — see the browser console.', 'Inner Selves');
         }
-        bindSettingsUi();
         installRenderer();
         ensureLoader();
         const context = ctx();
