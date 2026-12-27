@@ -1,0 +1,9 @@
+{
+  "display_name": "Inner Selves",
+  "loading_order": 50,
+  "js": "index.js",
+  "css": "style.css",
+  "author": "HakaiGod",
+  "version": "0.1.0",
+  "generate_interceptor": "innerSelvesInterceptor"
+}

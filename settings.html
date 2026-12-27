@@ -1,0 +1,37 @@
+<div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+        <b>Inner Selves</b>
+        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content is-drawer">
+        <p class="is-note">
+            Each AI character gets an inner self whose telepathic lines and actions are inserted between the paragraphs
+            of her reply. The reply stays veiled behind a loader until both layers are ready. No popups.
+        </p>
+
+        <div class="is-row"><label for="is-enabled">Enabled</label><input type="checkbox" id="is-enabled"></div>
+        <div class="is-row"><label for="is-veil">Keep reply veiled behind the loader</label><input type="checkbox" id="is-veil"></div>
+        <div class="is-row"><label for="is-inserts">Inserts per reply</label><input type="number" id="is-inserts" class="text_pole is-num" min="1" max="8" step="1"></div>
+        <div class="is-row"><label for="is-threshold">Speak threshold (urge)</label><input type="number" id="is-threshold" class="text_pole is-num" min="1" max="10" step="1"></div>
+        <div class="is-row"><label for="is-takeover">Allow takeover steps (needs logged story events)</label><input type="checkbox" id="is-takeover"></div>
+        <div class="is-row"><label for="is-timeout">Veil timeout (seconds)</label><input type="number" id="is-timeout" class="text_pole is-num" min="5" max="180" step="1"></div>
+
+        <hr>
+        <b>Roster</b>
+        <p class="is-note">Who has an inner self in this chat. Only AI characters — never the persona / user.</p>
+        <div class="is-roster" id="is-roster"></div>
+        <div class="is-btns">
+            <button type="button" class="menu_button" id="is-add">Add character</button>
+            <button type="button" class="menu_button" id="is-scan">Scan card</button>
+        </div>
+
+        <hr>
+        <b>Rules</b>
+        <p class="is-note">Replace with your own rules if you like. Saved per installation.</p>
+        <textarea id="is-rules" class="text_pole" rows="10"></textarea>
+        <div class="is-btns">
+            <button type="button" class="menu_button" id="is-rules-reset">Reset rules</button>
+            <button type="button" class="menu_button" id="is-rewrite">Rewrite inner beats (last reply)</button>
+        </div>
+    </div>
+</div>

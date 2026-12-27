@@ -1,0 +1,54 @@
+/* Inner Selves — inner beats render in the message; veil hides the newest reply while the pass runs */
+
+.is-beat, .custom-is-beat { display: block; margin: .6em 0 .6em 1em; line-height: 1.5; max-width: 100%; }
+.is-action, .custom-is-action { display: block; font-style: italic; font-size: .85em; opacity: .85; overflow-wrap: anywhere; }
+.is-line, .custom-is-line { display: inline-block; max-width: 100%; background: #2d1b3d; color: #e0aaff; padding: 6px 12px; border-radius: 4px 14px 14px 14px; overflow-wrap: anywhere; line-height: 1.5; font-weight: 400; }
+.is-line b, .custom-is-line b { font-weight: 700; }
+
+/* veil + loader */
+
+body.is-veiled #chat .last_mes[is_user="false"] .mes_text { display: none; }
+body.is-veiled #is-loader { display: flex; }
+
+#is-loader {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    color: #e0aaff;
+    flex-wrap: wrap;
+}
+
+#is-loader .is-status { font-style: italic; }
+
+.is-orbs { position: relative; width: 34px; height: 18px; flex: 0 0 auto; }
+.is-orbs i { position: absolute; left: 8px; width: 18px; height: 18px; border-radius: 50%; background: #e0aaff; opacity: .55; animation: is-drift 1.6s ease-in-out infinite alternate; }
+.is-orbs i + i { animation-direction: alternate-reverse; }
+
+@keyframes is-drift { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .is-orbs i { animation: none; }
+    .is-orbs i + i { left: 18px; }
+}
+
+/* settings drawer */
+
+.is-drawer { text-align: left; }
+.is-drawer .is-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+.is-drawer .is-row > label { flex: 1 1 auto; }
+.is-drawer input[type="number"], .is-drawer input[type="text"] { min-width: 0; }
+.is-drawer .is-num { width: 5.5em; }
+.is-drawer .is-note { opacity: .75; font-size: .88em; margin: 4px 0 8px; }
+.is-drawer textarea { width: 100%; min-height: 110px; box-sizing: border-box; }
+.is-roster { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.is-roster-row { display: grid; grid-template-columns: minmax(90px, 1.1fr) 64px minmax(90px, 1fr) minmax(90px, 1fr) auto auto; gap: 6px; align-items: center; }
+.is-roster-row input[type="color"] { padding: 0; width: 100%; height: 30px; }
+.is-roster-row .is-remove { white-space: nowrap; }
+.is-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+@media (max-width: 700px) {
+    .is-roster-row { grid-template-columns: 1fr 48px 1fr; }
+    .is-roster-row .is-remove { grid-column: 3; justify-self: end; }
+    #is-loader { padding: 8px 10px; font-size: .92em; }
+}
